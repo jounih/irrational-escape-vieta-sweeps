@@ -1,0 +1,1080 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,microtype,booktabs,tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\rk}{\operatorname{rk}}
+\title[Irrational escape and generic orbits]{Irrational escape and generic orbits\\ of Vieta sweeps}
+\date{Draft for independent verification, 15 December 2026}
+\begin{document}
+\begin{abstract}
+Start with $(1,1,1)$ and repeatedly replace the oldest entry $u$ by
+$(v^2+w^2)/u$, where $v,w$ are the other two. Consecutive triples of
+the resulting sequence $1,1,1,2,5,29,433,\dots$ lie on the Markoff
+surface. We show that no algebraic curve on that surface contains
+infinitely many of them. The same holds in $n\ge3$ variables for every
+positive real start of the Markoff--Hurwitz recurrence. On every
+nonzero level of a family of perturbed Markoff--Hurwitz equations, one
+cyclic sweep of the Vieta involutions has explicit orbits with this
+property, and it has no nonconstant invariant rational function. More strongly, any nonconstant rational observation on a level,
+sampled at any fixed positive stride, gives $n-1$ algebraically
+independent consecutive readings. We also exclude periodic
+hypersurfaces on every such level. The
+proofs rest on a general and elementary criterion: if the logarithms
+of the coordinates of an orbit escape to infinity in a direction whose
+entries span a rational vector space of dimension $e$, then every
+infinite part of the orbit has Zariski closure of dimension at least
+$e$; and if this happens for a set of starting points of positive
+measure, the map has at most $N-e$ independent rational first
+integrals. For the recurrences $u_{j+n}u_j=\sum_{k=1}^{n-1}u_{j+k}^p$
+the criterion gives exactly one first integral when $p=2$ and none
+when $p\ge3$; the difference is the factorisation of
+$t^n-pt^{n-1}+1$ over the rationals.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The sequence
+\[
+ 1,\ 1,\ 1,\ 2,\ 5,\ 29,\ 433,\ 37666,\ 48928105,\ \dots,
+ \qquad u_{j+3}u_j=u_{j+1}^2+u_{j+2}^2,
+\]
+consists of Markoff numbers, and any three consecutive terms solve
+$x^2+y^2+z^2=3xyz$. Its logarithms grow like $\varphi^j$, where
+$\varphi$ is the golden ratio (Table~\ref{tab}), so along the
+sequence $\log y/\log x\to\varphi$. Because $\varphi$ is irrational,
+two different monomials $x^ay^b$ cannot remain of comparable size: the
+largest term of any polynomial eventually exceeds the sum of the
+others, and the polynomial does not vanish. Hence no curve on the
+surface contains infinitely many of the triples.
+
+This note makes that argument precise, in a form that applies to any
+rational map, and uses it in two families.
+
+\subsection*{Sum-of-powers recurrences}
+Fix $n=d+1\ge3$ and an integer $p\ge2$, and let
+\[
+ F_p(x_1,\dots,x_n)=\Bigl(x_2,\dots,x_n,\ \frac{x_2^p+\dots+x_n^p}{x_1}\Bigr),
+\]
+a birational map of $\C^n$ whose orbits are the windows
+$(u_j,\dots,u_{j+d})$ of the recurrence
+$u_{j+n}u_j=\sum_{k=1}^{d}u_{j+k}^p$. For $p=2$ the function
+\[
+ H=\frac{x_1^2+\dots+x_n^2}{x_1\cdots x_n}
+\]
+is invariant, and the orbits lie on the Markoff--Hurwitz levels
+$X_h=\{\sum_ix_i^2=h\prod_ix_i\}$. A sequence is called \emph{generic}
+in an irreducible variety $X$ if each of its infinite subsequences is
+Zariski dense in $X$; equivalently, it meets every proper closed
+subset of $X$ only finitely often.
+
+\begin{theorem}\label{thm:powers}
+Let $x\in\R^n$ have positive coordinates.
+\begin{enumerate}
+\item[(a)] Let $p\ge3$ and $1\le x_1\le\dots\le x_n$. Then the orbit
+$(F_p^k(x))_{k\ge0}$ is generic in $\C^n$, and
+$\C(x_1,\dots,x_n)^{F_p^m}=\C$ for every integer $m\ne0$.
+\item[(b)] Let $p=2$ and $h=H(x)$. Then the orbit $(F_2^k(x))_{k\ge0}$
+is generic in $X_h$, and $\C(x_1,\dots,x_n)^{F_2^m}=\C(H)$ for every
+integer $m\ne0$.
+\end{enumerate}
+\end{theorem}
+The logarithms in an orbit satisfy
+$L_{j+n}=pL_{j+d}-L_j+O(1)$, with characteristic polynomial
+$\chi_p(t)=t^n-pt^{n-1}+1$. For $p\ge3$ this polynomial is irreducible
+with a single root outside the unit circle. For $p=2$ it factors as
+$(t-1)(t^d-t^{d-1}-\dots-1)$ with the second factor irreducible. The
+factor $t-1$ corresponds to the invariant $H$, and Theorem
+\ref{thm:powers} says that the factorisation over $\Q$ accounts for
+all rational invariants.
+
+\subsection*{Perturbed Vieta sweeps}
+Let $P$ be any complex polynomial in $x_1,\dots,x_n$ of total degree
+less than $n$ that has degree at most one in each variable, and put
+\[
+ X_h=\Bigl\{x\in\C^n:\ \sum_{i=1}^nx_i^2+P(x)=h\prod_{i=1}^nx_i\Bigr\},
+ \qquad
+ H=\frac{\sum_ix_i^2+P(x)}{\prod_ix_i}.
+\]
+The level equation is a monic quadratic in each $x_i$, with root sum
+$h\prod_{j\ne i}x_j-\partial_iP$. Exchanging the two roots is the
+polynomial involution
+\[
+ s_i:\ x_i\longmapsto h\prod_{j\ne i}x_j-\partial_iP(x)-x_i
+\]
+of $X_h$. Let $T=s_n\circ\dots\circ s_1$ be one sweep, each move using
+the coordinates already updated; replacing $h$ by $H$ makes $T$ a
+birational map of $\C^n$. For $P=0$ one has $T=F_2^{\,n}$.
+\begin{theorem}\label{thm:vieta}
+For every $h\ne0$ the hypersurface $X_h$ is irreducible, and it
+contains points whose forward $T$-orbit is generic in $X_h$. For every
+integer $m\ne0$,
+\[
+ \C(X_h)^{T^m}=\C\qquad\text{and}\qquad
+ \C(x_1,\dots,x_n)^{T^m}=\C(H).
+\]
+The same holds for the sweep in any other fixed order of the
+coordinates.
+\end{theorem}
+
+\subsection*{The criterion}
+Both theorems follow from growth estimates and the next statement,
+proved in Section~\ref{sec:crit}. For $\rho\in\R^N$ write
+$\rk\rho=\dim_\Q(\Q\rho_1+\dots+\Q\rho_N)$. A sequence $(y_k)$ in
+$(\C^*)^N$ \emph{escapes along} $\rho$ if there are $s_k\to+\infty$
+with $s_k^{-1}\log|y_{k,i}|\to\rho_i$ for each $i$.
+\begin{theorem}\label{thm:crit}
+Let $(y_k)$ escape along $\rho$, and let $e=\rk\rho$.
+\begin{enumerate}
+\item[(a)] Every infinite subsequence of $(y_k)$ has Zariski closure of
+dimension at least $e$ in $\C^N$.
+\item[(b)] Let $\phi$ be a dominant rational self-map of $\C^N$ and
+$A\subset\R^N$ a set of positive Lebesgue measure such that the forward
+orbit of every $x\in A$ is defined and escapes along some direction of
+rank at least $e$. Then for every $m\ge1$ the field
+$\C(x_1,\dots,x_N)^{\phi^m}$ has transcendence degree at most $N-e$
+over $\C$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Relation to earlier work}
+\emph{The equations and the maps.} The perturbed family, the Vieta
+involutions as birational maps and the invariant $H$ are in
+Gu\'eritaud \cite[Section 5]{G}, who proves that the coordinates
+remain Laurent polynomials under the group. For $P$ a quadratic form
+the Laurent property of every composition of the moves is an example
+in Fomin--Zelevinsky \cite[Example 1.9 and Theorem 1.10]{FZ}. The
+recurrence $u_{j+n}u_j=\sum_ku_{j+k}^2+A\sum_ku_{j+k}+B$ for general
+$n$, its conserved quantity and its multilinear form
+$u_{j+n}=J\prod_ku_{j+k}-u_j-A$ are in Alman--Cuenca--Huang
+\cite[Section 7.1]{ACH}; for $n=3$ they are due to Hone \cite{H}.
+
+\emph{Three variables.} For $n=3$ the conclusions of Theorem
+\ref{thm:vieta} are known in a stronger form. A translation of the
+coordinates removes the three mixed quadratic terms of $P$, since in
+$-hx_1x_2x_3$ the three shifts cancel the three coefficients
+independently. After the further substitution $x_i\mapsto-x_i/h$ the
+levels become the cubic surfaces $x^2+y^2+z^2+xyz=Ax+By+Cz+D$, on
+which Cantat \cite[Corollary 3.4]{C} proved that a hyperbolic element
+of the group generated by the three involutions preserves no algebraic
+curve; the sweep is hyperbolic by Cantat--Loray
+\cite[Proposition 3.2]{CL}, being a cyclically reduced word in all
+three involutions. With the dynamical Mordell--Lang theorem of
+Bell--Ghioca--Tucker \cite[Theorem 1.3]{BGT} for \'etale maps, it
+follows that \emph{every} infinite orbit of $T$ on such a
+surface is generic. Theorem~\ref{thm:divisor} below gives an
+elementary proof of this for the sweep, with \cite{Bell} in place of
+\cite{BGT}; it says nothing about the other hyperbolic elements.
+
+\emph{Growth and integrability.} Hone \cite{H} proved the Laurent
+property of $u_{j+3}u_j=u_{j+1}^2+u_{j+2}^2+J$ and, for the start
+$(1,1,1)$ and real $J>-1$, that $\log\log u_j/j$ tends to the
+logarithm of the golden ratio; he used the growth of logarithms to show that the recurrence
+fails Halburd's Diophantine integrability test \cite{Ha}. The same
+linearisation in logarithmic coordinates appears in \cite{H2,H3}, and
+in \cite[Section 4]{H3} height growth is used to show that certain
+invariant curves are not algebraic, which is close in spirit to
+Theorem \ref{thm:crit}. For $n=3$ and $J=0$ the survey
+\cite[Section 4]{HLK} states, without proof or reference, that there
+is no algebraic conserved quantity independent of $H$; Theorem
+\ref{thm:powers}(b) and Remark \ref{rem:alg} prove this for every
+$n\ge3$. For cluster maps, which are two-term recurrences, Fordy and
+Hone \cite[Conjecture 3.1]{FH} conjecture that the algebraic entropy
+is the logarithm of the largest root of a polynomial of the same
+shape as $\chi_p$, and recall the conjecture that Liouville
+integrability corresponds to zero entropy. For positive integer
+solutions of a related family, Chen--Jia--Wu \cite{CJW} compare the
+logarithmic growth along any sequence of moves in which every index
+occurs infinitely often with that of a Euclid-type chain.
+
+\emph{More variables.} For $n\ge4$ the literature we know concerns
+the whole group generated by the $s_i$: the counting of integral
+points in an orbit by Baragar \cite{Ba} and Gamburd--Magee--Ronan
+\cite{GMR}, the automorphism group of the Markoff--Hurwitz polynomial
+and a domain of discontinuity by Hu--Tan--Zhang \cite{HTZ}, and the
+fixed field $\C(H)$ together with density of full-group orbits of
+positive integral points by Tang \cite{T}. Our main targets are these
+higher dimensional cases, for a single element.
+Theorems~\ref{thm:delay} and \ref{thm:divisor} address rational
+factors and periodic divisors respectively.
+
+\emph{Factors and invariant hypersurfaces.} A birational map with no
+equivariant dominant rational map onto a variety of intermediate
+dimension is called primitive, a notion due to Zhang \cite{Zh}.
+Oguiso \cite[Corollary 2.9(2)]{Og} records, as a consequence of the
+product formula of Dinh and Nguy\^en, that a birational self-map of a
+smooth projective variety is primitive when its first dynamical degree
+exceeds the second, and deduces that the monomial map attached to a
+Pisot unit of degree $d$ is a primitive birational map of
+$\mathbb{P}^d$ \cite[Theorem 6.5]{Og}. So the statement about factors
+in Theorem~\ref{thm:delay} is of a known kind, and for monomial maps
+with a Pisot unit it is known. The maps studied here are not monomial
+and we do not know their second dynamical degrees. The proof of
+Theorem~\ref{thm:delay} uses instead a valuation which the map
+multiplies by an algebraic number of full degree; this number need not
+be a Pisot number, and the argument gives the algebraic independence of
+the delayed readings directly. As for hypersurfaces, a rational
+dynamical system with infinitely many totally invariant hypersurfaces
+has a nonconstant invariant rational function
+\cite[Corollary 1.3]{BMT}, a statement attributed there to Cantat
+\cite{C2}. With Theorem~\ref{thm:delay} this shows that each power of
+$T$ leaves only finitely many hypersurfaces of $X_h$ invariant;
+Theorem~\ref{thm:divisor} shows that there are none.
+
+\emph{Dense orbits in general.} By a theorem of Amerik and Campana
+\cite[Theorem 4.1]{AC} for compact K\"ahler manifolds, and of Bell,
+Ghioca and Reichstein \cite{BGR} for quasi-projective varieties, the
+orbit closure of a very general point has codimension equal to the
+transcendence degree of the field of invariant rational functions. So
+the absence of invariants gives the \emph{existence} of dense orbits
+over $\C$, and Theorem \ref{thm:crit}(b) is the easy direction of
+that equality applied to explicit orbits. The argument below produces
+the points and does not use these theorems. Over countable fields
+the corresponding statement is the Zariski dense orbit conjecture;
+as far as we can tell, the cases established in \cite{X,JSXZ} do not
+include automorphisms of affine hypersurfaces of dimension three or
+more.
+
+\emph{What we did not find.} We found no earlier treatment of the
+following: the fixed fields of the cyclic sweep and the generic orbits
+for $n\ge4$; the recurrences with exponent $p\ge3$; the bound of
+Theorem \ref{thm:crit}(b) relating the number of first integrals to
+the rational rank of the direction of escape;
+Theorem~\ref{thm:delay} for maps that are not monomial, or its
+conclusion on delayed readings in any case; and
+Theorem~\ref{thm:divisor} for $n\ge4$.
+A search that finds nothing is not a proof of novelty, and we would
+be glad to be corrected.
+
+\begin{table}
+\centering
+\begin{tabular}{rrl@{\qquad\qquad}rrl}
+\toprule
+\multicolumn{3}{c}{$n=3$, start $(1,1,1)$}&\multicolumn{3}{c}{$n=4$, start $(1,1,1,1)$}\\
+$j$ & $u_j$ & $L_j/r^j$ & $j$ & $u_j$ & $L_j/r^j$\\
+\midrule
+3&2&0.1636&4&3&0.0960\\
+4&5&0.2348&5&11&0.1139\\
+5&29&0.3036&6&131&0.1259\\
+6&433&0.3383&7&17291&0.1370\\
+7&37666&0.3629&8&99665321&0.1406\\
+8&48928105&0.3769&9&903016046275353&0.1429\\
+$\infty$&&0.4004&$\infty$&&0.1459\\
+\bottomrule
+\end{tabular}
+\caption{The case $p=2$: $L_j=\log u_j$, and $r=1.6180\ldots$ for $n=3$,
+$r=1.8393\ldots$ for $n=4$. The limits are those of Lemma
+\ref{lem:forced}.}\label{tab}
+\end{table}
+
+\section{The escape criterion}\label{sec:crit}
+\begin{lemma}\label{lem:escape}
+Let $(y_k)$ in $(\C^*)^N$ escape along $\rho$ with $\rk\rho=N$. Then
+every nonzero Laurent polynomial $G\in\C[y_1^{\pm1},\dots,y_N^{\pm1}]$
+satisfies $G(y_k)\ne0$ for all large $k$.
+\end{lemma}
+\begin{proof}
+Write $G=\sum_{\alpha\in S}c_\alpha y^\alpha$ with $S\subset\mathbb Z^N$
+finite and all $c_\alpha\ne0$. The numbers $\alpha\cdot\rho$,
+$\alpha\in S$, are pairwise distinct, since
+$(\alpha-\alpha')\cdot\rho=0$ with $\alpha\ne\alpha'$ would be a
+rational dependence among the $\rho_i$. Let $\alpha^*$ maximise
+$\alpha\cdot\rho$ on $S$ and let $\gamma>0$ be the gap to the next
+value. Since
+$\log|y_k^{\alpha}|=s_k(\alpha\cdot\rho+o(1))$, for large $k$ every
+$\alpha\ne\alpha^*$ in $S$ gives
+$|c_\alpha y_k^{\alpha}|\le e^{-s_k\gamma/2}|c_{\alpha^*}y_k^{\alpha^*}|$.
+As $s_k\to\infty$, the sum of these terms is eventually smaller in
+modulus than the leading term.
+\end{proof}
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=0.62]
+\draw[->] (-0.3,0)--(5.6,0) node[right]{$a$};
+\draw[->] (0,-0.3)--(0,4.6) node[above]{$b$};
+\fill[gray!18] (0,0)--(4,0)--(3,2)--(1,3)--(0,2)--cycle;
+\draw (0,0)--(4,0)--(3,2)--(1,3)--(0,2)--cycle;
+\foreach \p in {(0,0),(4,0),(3,2),(1,3),(0,2),(1,1),(2,1),(2,2)} \fill \p circle (2.2pt);
+\draw[thick] (5.2,0.64)--(0.6,3.483);
+\draw[->,thick] (3,2)--(3.85,3.375);
+\node[right] at (3.85,3.375) {$\rho=(1,\varphi)$};
+\node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\caption{The proof of Lemma \ref{lem:escape} for $N=2$. Dots are the
+exponents $(a,b)$ of a polynomial in $x,y$. A line perpendicular to an
+irrational direction $\rho$ touches the Newton polygon at exactly one
+vertex, and the corresponding monomial dominates along any sequence
+escaping along $\rho$.}
+\end{figure}
+
+\begin{proof}[Proof of Theorem \ref{thm:crit}(a)]
+Choose $I\subset\{1,\dots,N\}$ with $|I|=e$ such that the $\rho_i$,
+$i\in I$, are linearly independent over $\Q$, and let
+$\pi:\C^N\to\C^I$ be the coordinate projection. A subsequence of
+$(y_k)$ still escapes along $\rho$, and its image under $\pi$ escapes
+along $(\rho_i)_{i\in I}$, which has rank $e$. By Lemma
+\ref{lem:escape} the image is contained in no hypersurface of $\C^I$.
+If $W$ is the Zariski closure of the subsequence, then $\pi(W)$ is
+therefore dense in $\C^I$, so $\dim W\ge e$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{thm:crit}(b)]
+Let $f_1,\dots,f_k$ be algebraically independent elements of
+$\C(x)^{\phi^m}$. Then $f=(f_1,\dots,f_k)$ is a dominant rational map
+to $\C^k$; let $U$ be a nonempty open set on which it is regular. By the theorem on the dimension of fibres
+there is a proper closed $B\subset\C^k$ such that, for $c\notin B$,
+the fibre $f^{-1}(c)\subset U$ is empty or of pure dimension $N-k$.
+The following sets are contained in proper Zariski closed subsets of
+$\C^N$: the complement of $U$; the set $f^{-1}(B)$; and, for each
+$j\ge1$, the set of points $x$ in the domain of $\phi^{mj}$ whose
+image is not in $U$ (because $\phi^{mj}$ is dominant). A proper
+closed subset of $\C^N$ meets $\R^N$ in a set of measure zero, since a
+polynomial vanishing on a set of positive measure in $\R^N$ vanishes
+identically. Hence there is $x\in A$ outside all of these countably
+many sets.
+
+Here $\phi^{mj}$ is the rational map. If the iterates
+$\phi(x),\phi^2(x),\dots,\phi^{mj}(x)$ are defined, then the composite
+of morphisms is defined on a neighbourhood of $x$ and represents that
+rational map, so $x$ lies in its domain and the two meanings of
+$\phi^{mj}(x)$ agree. For the chosen $x$, therefore, every point
+$x^{(j)}=\phi^{mj}(x)$ lies in $U$. Near
+$x^{(j)}$ the rational functions $f_i\circ\phi^m$ and $f_i$ are both
+regular and they agree on a dense open set, so
+$f(x^{(j+1)})=f(x^{(j)})$. Thus the whole sequence lies in the fibre
+$f^{-1}(c)$ with $c=f(x)\notin B$, whose closure has dimension $N-k$.
+The sequence $(x^{(j)})_j$ is a subsequence of the orbit, which escapes
+along a direction of rank at least $e$, so by part (a) its closure has
+dimension at least $e$. Therefore $k\le N-e$.
+\end{proof}
+\begin{remark}
+Part (b) bounds the number of independent rational first integrals of
+$\phi$, and of all its iterates, by $N$ minus the rank of the
+direction of escape. In the examples below the direction is
+$(1,\lambda,\dots,\lambda^{N-1})$ for an algebraic number $\lambda$,
+and its rank is $\min(N,\deg_\Q\lambda)$.
+\end{remark}
+
+\section{Forced linear recurrences and two polynomials}
+\begin{lemma}\label{lem:forced}
+Let $\chi(t)=t^N-\sum_{k=0}^{N-1}a_kt^k$ be a real polynomial with a
+simple real root $\lambda>1$, all of whose other roots have modulus
+less than $\lambda$. Let $(L_j)_{j\ge0}$ be real numbers with
+\[
+ L_{j+N}=\sum_{k=0}^{N-1}a_kL_{j+k}+\phi_j,\qquad \sup_j|\phi_j|<\infty .
+\]
+Then $L_j\lambda^{-j}$ converges to
+\[
+ \ell=\frac1{\chi'(\lambda)}\Bigl(\sum_{m=0}^{N-1}c_mL_m
+ +\sum_{i\ge0}\phi_i\lambda^{-(i+1)}\Bigr),
+ \qquad c_m=\sum_{k\le m}a_k\lambda^{k-m-1}.
+\]
+\end{lemma}
+\begin{proof}
+Let $v_j=(L_j,\dots,L_{j+N-1})$ and let $M$ be the companion matrix,
+so that $v_{j+1}=Mv_j+\phi_je_N$. Put $\Lambda(v)=\sum_mc_mv_m$. The
+relations $c_{m-1}+a_m=\lambda c_m$ (with $c_{-1}=0$) and
+$c_{N-1}=\lambda^{-N}\sum_ka_k\lambda^k=1$ give
+$\Lambda(Mv)=\lambda\Lambda(v)$ and $\Lambda(e_N)=1$. Hence
+$\Lambda(v_{j+1})=\lambda\Lambda(v_j)+\phi_j$ and
+\[
+ \lambda^{-j}\Lambda(v_j)=\Lambda(v_0)+\sum_{i<j}\phi_i\lambda^{-(i+1)},
+\]
+which converges. With $\varrho=(1,\lambda,\dots,\lambda^{N-1})$, the
+right eigenvector, one computes
+$\Lambda(\varrho)=\lambda^{-1}\sum_k(N-k)a_k\lambda^k=\chi'(\lambda)\ne0$.
+The spectral projection of $M$ for $\lambda$ is
+$\Pi v=\Lambda(v)\varrho/\chi'(\lambda)$, and $M'=M(I-\Pi)$ has
+spectral radius less than $\lambda$. Choose $\theta<\lambda$ larger than that radius, and $K$ with
+$\|M'^{\,i}\|\le K\theta^i$. Then
+\[
+ (I-\Pi)v_j=M'^{\,j}(I-\Pi)v_0+\sum_{i<j}\phi_iM'^{\,j-1-i}(I-\Pi)e_N
+\]
+is bounded by a constant times $\theta^j+\sum_{i<j}\theta^{i}$, which
+is $o(\lambda^j)$. So $\lambda^{-j}v_j\to\ell\varrho$, and the first
+coordinate gives the claim.
+\end{proof}
+\begin{lemma}\label{lem:poly}
+Let $d\ge2$ and $n=d+1$.
+\begin{enumerate}
+\item[(a)] $q_d(t)=t^d-t^{d-1}-\dots-1$ has a root $r\in(1,2)$, all its
+other roots lie in the open unit disc, and it is irreducible over $\Q$.
+Moreover $\sum_{k=1}^dr^{-k}=1$ and $(t-1)q_d(t)=t^{n}-2t^{d}+1$.
+\item[(b)] For an integer $p\ge3$, $\chi_p(t)=t^n-pt^{d}+1$ has a root
+$\lambda\in(p-1,p)$, all its other roots lie in the open unit disc,
+and it is irreducible over $\Q$.
+\end{enumerate}
+Consequently $1,r,\dots,r^{d-1}$ are linearly independent over $\Q$
+while $r^d$ is their sum, and $1,\lambda,\dots,\lambda^{d}$ are
+linearly independent over $\Q$.
+\end{lemma}
+\begin{proof}
+(b) On $|t|=1$ we have $|pt^d|=p>2\ge|t^n+1|$, so by Rouch\'e's theorem
+$\chi_p$ has exactly $d$ zeros in the open unit disc and none on the
+circle. The remaining zero is real, and $\chi_p(p-1)=1-(p-1)^d<0<1=\chi_p(p)$
+locates it. A monic integral factor of $\chi_p$ not vanishing at
+$\lambda$ has all its roots in the open disc, so its constant term is
+an integer of modulus less than one, hence zero; but $\chi_p(0)=1$.
+So that factor is constant.
+
+(a) The identity is a direct computation, and $q_d(1)=1-d<0<1=q_d(2)$
+gives $r$. On $|t|=s$ with $s>1$ close to $1$ we have
+$2s^d>s^{n}+1$, because both sides equal $2$ at $s=1$ and the
+derivatives there are $2d>n$. By Rouch\'e, $t^n-2t^d+1$ has exactly
+$d$ zeros in $|t|<s$ for all such $s$, hence $d$ zeros in the closed
+unit disc. A zero on the unit circle satisfies $|t^n+1|=2$, so
+$t^n=1$ and then $t^d=1$, so $t=1$, which is a simple zero and not a
+zero of $q_d$. Thus $q_d$ has $d-1$ zeros in the open disc, and
+irreducibility follows as in (b) from $q_d(0)=-1$. Dividing
+$q_d(r)=0$ by $r^d$ gives $\sum_{k=1}^dr^{-k}=1$.
+\end{proof}
+The location of the roots in (a) is classical \cite{Mi,M}, and the
+irreducibility of $q_d$ is \cite[Corollary 3.8]{W}, where the proof is
+credited to D.~Boyd. Part (b) is an instance of Perron's criterion
+\cite{P}.
+
+\section{Sum-of-powers recurrences}
+We prove the orbit statements of Theorem \ref{thm:powers}; the fixed
+fields are treated in Section \ref{sec:fields}. Let $u_0,\dots,u_d$
+be the coordinates of $x$ and $u_{j+n}=\sum_{k=1}^du_{j+k}^p/u_j$, so
+that $F_p^j(x)=(u_j,\dots,u_{j+d})$. Put $L_j=\log u_j$.
+
+\begin{lemma}\label{lem:order}
+Suppose $0<u_j\le\dots\le u_{j+d}$, and $u_j\ge1$ if $p\ge3$. Then
+$u_{j+n}>u_{j+d}$.
+\end{lemma}
+\begin{proof}
+For $p=2$, $u_{j+d}^2/u_j\ge u_{j+d}$. For $p\ge3$,
+$u_{j+d}^p/u_j=u_{j+d}\cdot u_{j+d}^{p-2}\cdot(u_{j+d}/u_j)\ge u_{j+d}$.
+In both cases the sum contains the further positive term
+$u_{j+1}^p/u_j$, because $d\ge2$.
+\end{proof}
+\begin{lemma}\label{lem:sorted}
+Let $p=2$. For every positive real $x$ there is $j_0$ such that
+$u_{j_0}<u_{j_0+1}<u_{j_0+2}<\cdots$.
+\end{lemma}
+\begin{proof}
+Let $M_j=\max(u_{j+1},\dots,u_{j+d})$. If $u_j\le M_j$ then
+$u_{j+n}>M_j^2/u_j\ge M_j$, so the new entry is strictly larger than
+every other entry of the next window; in particular
+$u_{j+1}<u_{j+n}\le M_{j+1}$, and the same applies at the next step.
+By induction every later entry exceeds all its predecessors in its
+window, and after $n$ steps the windows are strictly increasing.
+
+Otherwise $u_j>M_j$ for all $j$, so $(u_j)$ is strictly decreasing
+with a limit $c\ge0$. Letting $j\to\infty$ in the recurrence gives
+$c^2=dc^2$, so $c=0$. But then
+\[
+ H(u_j,\dots,u_{j+d})\ \ge\ \frac{u_j^2}{u_j\cdots u_{j+d}}
+ \ \ge\ \frac{u_j}{u_{j+1}^{\,d}}\ >\ u_{j+1}^{\,1-d}\ \longrightarrow\ \infty,
+\]
+which contradicts the invariance of $H$.
+\end{proof}
+\begin{proposition}\label{prop:growth}
+Under the hypotheses of Theorem \ref{thm:powers}, the orbit of $x$
+under $F_p$ escapes along $(1,\lambda,\dots,\lambda^{d})$, where
+$\lambda=r$ if $p=2$ and $\lambda$ is the root of Lemma
+\ref{lem:poly}(b) if $p\ge3$.
+\end{proposition}
+\begin{proof}
+By Lemma \ref{lem:sorted} we may replace $x$ by a later point of its
+orbit and assume $u_0\le\dots\le u_d$ also when $p=2$. By Lemma
+\ref{lem:order} the sequence is then non-decreasing, and at least $1$
+if $p\ge3$. The recurrence gives
+\[
+ L_{j+n}=pL_{j+d}-L_j+\phi_j,\qquad
+ \phi_j=\log\sum_{k=1}^d\Bigl(\frac{u_{j+k}}{u_{j+d}}\Bigr)^p\in(0,\log d],
+\]
+with characteristic polynomial $\chi_p$ (equal to $(t-1)q_d$ for
+$p=2$). Its root $\lambda$ is simple and exceeds all others in
+modulus by Lemma \ref{lem:poly}, so Lemma \ref{lem:forced} applies:
+$L_j\lambda^{-j}\to\ell$. Here $c_m=-\lambda^{-(m+1)}$ for $m<d$ and
+$c_d=1$, and $\chi_p'(\lambda)=\lambda^d-d/\lambda$, which is positive:
+$\lambda^{d+1}>d$ because $r^d=1+r+\dots+r^{d-1}\ge d$ when $p=2$ and
+$\lambda>2$ when $p\ge3$. We claim
+$\sum_mc_mL_m\ge0$. If $p=2$, then $\sum_{m=1}^dr^{-m}=1$ gives
+$\sum_mc_mL_m=\sum_{m<d}r^{-(m+1)}(L_d-L_m)\ge0$. If $p\ge3$, then
+$0\le L_m\le L_d$ and $\sum_{m=1}^d\lambda^{-m}<1/(\lambda-1)<1$ give
+the same. Since every $\phi_i$ is positive, $\ell>0$. Taking
+$s_j=\ell\lambda^j$ shows that the windows $(u_j,\dots,u_{j+d})$
+escape along $(1,\lambda,\dots,\lambda^d)$.
+\end{proof}
+\begin{proof}[Proof of the orbit statements in Theorem \ref{thm:powers}]
+(a) By Lemma \ref{lem:poly}(b) the direction has rank $n$, and Theorem
+\ref{thm:crit}(a) gives closures of dimension $n$.
+
+(b) The direction $(1,r,\dots,r^d)$ has rank $d$, so every infinite
+subsequence has closure of dimension at least $d$. The orbit lies in
+$X_h$, which is irreducible of dimension $d$ by Lemma \ref{lem:irr}
+below (note $h>0$). A closed subset of $X_h$ of dimension $d$ is
+$X_h$.
+\end{proof}
+
+\section{Perturbed Vieta sweeps}
+\begin{lemma}\label{lem:irr}
+For $h\ne0$ the polynomial $G=\sum_ix_i^2+P-h\prod_ix_i$ is
+irreducible.
+\end{lemma}
+\begin{proof}
+$G$ is monic of degree two in $x_n$, so a factor not involving $x_n$ is
+constant. Suppose $G=(x_n-a)(x_n-b)$ with $a,b$ polynomials in
+$x'=(x_1,\dots,x_d)$. Then $a+b=h\prod_{j<n}x_j-\partial_nP$ has degree
+exactly $d$, because $\partial_nP$ has degree less than $d$. And
+$ab=\sum_{j<n}x_j^2+P|_{x_n=0}$ has degree at most $\max(2,d)=d$.
+Hence one of the factors, say $b$, is a constant $c$, and
+$G(x',c)=0$ identically. But $G(x',c)$ contains $x_1^2$ with
+coefficient one, and no other monomial of $G(x',c)$ is divisible by
+$x_1^2$.
+\end{proof}
+The hypotheses are needed: for $n=3$, $h=0$ and $P=2(x_1x_2+x_2x_3+x_1x_3)$
+one gets $(x_1+x_2+x_3)^2$.
+
+Fix $h\ne0$. Let $S$ be the sum of the absolute values of the
+coefficients of $P$, and set
+\[
+ C=|\log|h||+1,\qquad \sigma=\sum_{k\ge d}r^{-k}=\frac{r^{1-d}}{r-1}.
+\]
+\begin{lemma}\label{lem:growth}
+Let $B$ be a real number with
+\[
+ \text{\rm(i)}\quad B\ \ge\ \frac{r+1}{r-1}\,C\sigma+1,
+ \qquad
+ \text{\rm(ii)}\quad e^{\beta}\ \ge\ \max\Bigl(2,\ \frac{4(S+d)}{\min(|h|,|h|^2)}\Bigr),
+ \quad \beta:=B-C\sigma .
+\]
+Put $u_j=\exp(Br^j)$ for $0\le j<d$, let $u_d$ be a root of largest
+modulus of the level equation in $x_n$ at $(u_0,\dots,u_{d-1})$, and
+let $u_{d+1},u_{d+2},\dots$ be the coordinates produced successively
+by the moves $s_1,s_2,\dots,s_n,s_1,\dots$. With $L_j=\log|u_j|$, for
+all $j\ge d$:
+\begin{enumerate}
+\item[(a)] $L_j=L_{j-1}+\dots+L_{j-d}+e_j$ with $|e_j|\le C$;
+\item[(b)] $|L_jr^{-j}-B|\le C\sigma$;
+\item[(c)] $L_j>L_{j-1}$ and $L_j\ge\beta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write (b$'$) for the sharper bound
+$|L_ir^{-i}-B|\le C\sum_{k=d}^{i}r^{-k}$, which implies (b). For
+$i<d$ it holds with both sides zero; moreover $L_i=Br^i$ is increasing
+in $i$ and at least $B\ge\beta$, so (c) holds for $1\le i<d$. We first
+show that (a) at $j$, together with (b$'$) below $j$, implies (b$'$)
+and (c) at $j$. Dividing (a) by $r^j$,
+\[
+ \frac{L_j}{r^j}=\sum_{k=1}^dr^{-k}\,\frac{L_{j-k}}{r^{j-k}}+\frac{e_j}{r^j},
+\]
+and $\sum_{k=1}^dr^{-k}=1$. So $L_jr^{-j}$ is a weighted mean of
+earlier values plus a term of size at most $Cr^{-j}$. Its deviation
+from $B$ is therefore at most the largest earlier bound,
+$C\sum_{k=d}^{j-1}r^{-k}$, plus $Cr^{-j}$, which is (b$'$) at $j$. Then
+$L_j-L_{j-1}\ge r^{j-1}\bigl((r-1)B-(r+1)C\sigma\bigr)>0$ by (i), and
+$L_j\ge(B-C\sigma)r^j\ge\beta$.
+
+It remains to prove (a) at $j$ assuming (b$'$) and (c) below $j$.
+
+\emph{The step $j>d$.} The move producing $u_j$ replaces $u_{j-n}$ and
+gives
+\[
+ u_j=h\Pi\,(1-\varepsilon_j),\qquad \Pi=u_{j-1}\cdots u_{j-d},\qquad
+ \varepsilon_j=\frac{\partial_iP+u_{j-n}}{h\Pi},
+\]
+where $\partial_iP$ is evaluated at the other $d$ coordinates. Each
+monomial of $\partial_iP$ has degree at most one in each of them and
+total degree less than $d$, so it omits one of the factors of $\Pi$;
+all factors have modulus at least $e^\beta\ge1$ by (c), so
+$|\partial_iP|\le S|\Pi|e^{-\beta}$. By (c) again
+$|u_{j-n}|<|u_{j-1}|$, and $\Pi$ has a second factor because
+$d\ge2$, so $|u_{j-n}|\le|\Pi|e^{-\beta}$. Hence
+$|\varepsilon_j|\le(S+1)e^{-\beta}/|h|\le1/4$ by (ii), and
+$e_j=\log|h|+\log|1-\varepsilon_j|$ has $|e_j|\le|\log|h||+\log(4/3)$.
+
+\emph{The step $j=d$.} Let $\Pi=u_0\cdots u_{d-1}=\exp(Br^d)$. The
+roots have sum $s=h\Pi-\partial_nP$ and product
+$\pi=\sum_{j<d}u_j^2+P|_{x_n=0}$. As before
+$|\partial_nP|\le S\Pi e^{-B}\le|h|\Pi/4$, so $|s|\ge\frac34|h|\Pi$.
+Every monomial of $P|_{x_n=0}$ is at most $\Pi$ in modulus, so
+$|\pi|\le du_{d-1}^2+S\Pi$. The root $u_d$ of larger modulus has
+$|u_d|\ge|s|/2$, so the other root $b$ has $|b|\le2|\pi|/|s|$, and
+$u_d=h\Pi(1-\varepsilon_d)$ with
+$\varepsilon_d=(\partial_nP+b)/(h\Pi)$. Now
+$u_{d-1}^2/\Pi^2=\exp(-2B(r^d-r^{d-1}))\le e^{-2B}$ and
+$1/\Pi\le e^{-2B}$, because $r^d-r^{d-1}=1+r+\dots+r^{d-2}\ge1$ and
+$r^d\ge1+r>2$. Therefore
+\[
+ \frac{|b|}{|h|\Pi}\le\frac{8}{3}\cdot\frac{(d+S)e^{-2B}}{|h|^2}
+ \le\frac23e^{-B}\le\frac13,
+\]
+using (ii) and $e^{-B}\le e^{-\beta}\le\frac12$. So
+$|\varepsilon_d|\le\frac14+\frac13$ and
+$|e_d|\le|\log|h||+\log(12/5)<C$. Since
+$L_{d-1}+\dots+L_0=B(r^{d-1}+\dots+1)=Br^d$, this is (a) at $j=d$.
+\end{proof}
+\begin{proof}[Proof of the orbit statement in Theorem \ref{thm:vieta}]
+Take $B$ as in Lemma \ref{lem:growth} and let
+$x=(u_0,\dots,u_d)\in X_h$. By (a) and Lemma \ref{lem:forced}, applied
+to the recurrence of order $d$ with characteristic polynomial $q_d$,
+the limit $\ell=\lim L_jr^{-j}$ exists, and $\ell\ge\beta>0$ by (b).
+After $k$ sweeps the point is $T^k(x)=(u_{kn},\dots,u_{kn+d})$, and its
+first $d$ coordinates are nonzero and escape along
+$(1,r,\dots,r^{d-1})$, of rank $d$ by Lemma \ref{lem:poly}(a). By
+Theorem \ref{thm:crit}(a), applied in $\C^d$, the projection to
+$\C^d$ of any infinite subsequence of the orbit is Zariski dense. So
+the closure of the subsequence in $X_h$ has dimension at least $d$,
+and equals $X_h$ by Lemma \ref{lem:irr}. Relabelling the coordinates
+gives the statement for any other order, since the family of
+polynomials $P$ is stable under permutations.
+\end{proof}
+\begin{remark}
+The constant $C$ does not depend on $P$, but the threshold for $B$ does,
+through $S$ in condition (ii). For example, with $n=3$, $h=1$ and all seven coefficients of $P$ equal
+to $10^{30}$, condition (ii) requires $B\ge73.41\ldots$, and statement
+(a) already fails at the first step for $B=60$.
+\end{remark}
+
+\section{Fixed fields}\label{sec:fields}
+\begin{lemma}\label{lem:const}
+Let $X$ be an irreducible variety, $g$ a birational self-map of $X$,
+and $x\in X$ a point whose forward orbit is defined and generic in $X$.
+Then $\C(X)^{g^m}=\C$ for every integer $m\ne0$.
+\end{lemma}
+\begin{proof}
+The fields for $m$ and $-m$ coincide, so let $m\ge1$ and
+$f\circ g^m=f$. Let $Z\subset X$ be the proper closed set where $f$ is
+not regular. The sequence $y_k=g^{mk}(x)$ is a subsequence of the
+orbit, so $y_k\notin Z$ for $k\ge k_0$. For such $k$ the functions
+$f\circ g^m$ and $f$ are both regular near $y_k$ and agree on a dense
+open set, so $f(y_{k+1})=f(y_k)$. Thus $f-f(y_{k_0})$ vanishes on the
+infinite set $\{y_k:k\ge k_0\}$, which is Zariski dense. Hence $f$ is
+constant.
+\end{proof}
+This gives $\C(X_h)^{T^m}=\C$ in Theorem \ref{thm:vieta}, and
+$\C(x)^{F_p^m}=\C$ in Theorem \ref{thm:powers}(a).
+\begin{proof}[Proof that $\C(x_1,\dots,x_n)^{T^m}=\C(H)$]
+Write $x'=(x_1,\dots,x_d)$ and $E=\C(H,x')$. The elements
+$H,x_1,\dots,x_d$ are algebraically independent, and $x_n$ is a root
+of
+\[
+ Q(X)=X^2-\Bigl(H\prod_{j<n}x_j-\partial_nP\Bigr)X+\sum_{j<n}x_j^2+P|_{x_n=0}
+\]
+over $E$. As a rational function of $x_n$ over $\C(x')$, $H$ has
+degree two, since its numerator does not vanish at $x_n=0$. So
+$[\C(x):E]=2$ and every $f\in\C(x)$ is uniquely $A+x_nB$ with
+$A,B\in E$.
+
+Each move $s_i$, with $h$ replaced by $H$, exchanges the two roots of
+the level equation through the point, so it preserves $H$; hence
+$\C(H)$ lies in the fixed field. On $X_h$ the birational map $T$
+agrees with the sweep $T_h$ of $X_h$ wherever the intermediate points
+have nonzero coordinates, which is a dense open subset of $X_h$
+because $T_h$ is composed of automorphisms and $X_h$ lies in no
+coordinate hyperplane.
+
+Let $f$ be $T^m$-invariant. For all but finitely many $h\in\C^*$ the
+functions $A,B$ can be specialised at $H=h$ to
+$A_h,B_h\in\C(x')$, the function $f$ restricts to the rational
+function $A_h+x_nB_h$ on $X_h$, and this restriction is invariant
+under $T_h^m$. By Lemma \ref{lem:const} and the orbit
+statement it is a constant $c(h)$. Since $X_h$ is irreducible,
+$1,x_n$ is a basis of $\C(X_h)$ over $\C(x')$, so $B_h=0$ and
+$A_h=c(h)$. A rational function of $(H,x')$ that vanishes at $H=h$ for
+infinitely many $h$ is zero. Hence $B=0$, and likewise
+$\partial A/\partial x_i=0$ for $i\le d$. So $f=A\in\C(H)$.
+\end{proof}
+For $P=0$ we have $T=F_2^{\,n}$ and $H\circ F_2=H$, so
+$\C(H)\subset\C(x)^{F_2^m}\subset\C(x)^{T^m}=\C(H)$, which completes
+Theorem \ref{thm:powers}(b). The inclusion ``$\subset\C(H)$ up to
+algebraic extension'' also follows directly from Theorem
+\ref{thm:crit}(b), applied to the set of positive points.
+\begin{remark}\label{rem:alg}
+The same holds for algebraic invariants. Let $K$ be $\C(X_h)$ or
+$\C(x_1,\dots,x_n)$, let $\sigma$ be the automorphism of $K$ induced
+by $T^m$ or $F_p^m$, and let $g$ be algebraic over $K$ and fixed by
+some extension of $\sigma$ to the algebraic closure. The extension
+sends the minimal polynomial of $g$ over $K$ to a monic polynomial of
+the same degree with root $g$, hence to itself. So its coefficients
+are invariant, and $g$ is algebraic over the fixed field: a constant,
+or algebraic over $\C(H)$.
+\end{remark}
+\begin{remark}
+For every allowed $P$, a Laurent polynomial invariant under $T^m$ is a polynomial
+in $H$: it lies in $\C(H)$, and it cannot have a pole at $H=h_0$
+because $X_{h_0}$ meets the torus for every $h_0$. Indeed, choose nonzero initial
+coordinates so the quadratic constant term does not vanish (its
+$x_1^2$ coefficient is one). Both last roots are then nonzero.
+\end{remark}
+
+\section{One observable recovers full dimension}
+
+Suppose we watch one rational observable and record it every $m$
+sweeps. How much of the system can we see? Even if we choose the
+observable adversarially, its readings recover the full dimension.
+
+\begin{theorem}\label{thm:delay}
+Let $Y=X_h$, $h\ne0$, and $U=T$ as in Theorem~\ref{thm:vieta},
+or $Y=\C^n$ and $U=F_p$ for $p\ge3$. Write $D=\dim Y$.
+For every nonconstant $f\in\C(Y)$ and integer $m\ne0$, the $D$ functions
+\[
+ f,\ f\circ U^m,\ \ldots,\ f\circ U^{(D-1)m}
+\]
+are algebraically independent. Their joint map is dominant and
+generically finite. No power $U^m$ admits a dominant rational factor
+of dimension strictly between $0$ and $D$: there is no dominant
+rational map $\pi:Y\dashrightarrow B$ with $0<\dim B<D$ and
+$\pi\circ U^m=V\circ\pi$ for a rational self-map $V$ of $B$.
+\end{theorem}
+
+This goes beyond excluding conserved quantities. A smaller system
+could itself have no conserved quantity. We exclude even such factors.
+
+\begin{lemma}\label{lem:weights}
+Let $Y$ be an irreducible variety of dimension $D$ and $U$ a
+birational self-map of $Y$.
+Let $w$ on $\C(Y)^*$ be a real valuation in the pole convention:
+it adds on products, is zero on nonzero constants and takes at most
+the maximum on sums, with equality for unequal weights. Suppose every
+element of weight zero differs from a complex constant by an element
+of negative weight (put $w(0)=-\infty$). Suppose further that
+$w(g\circ U)=a w(g)$ for $a>1$ and every nonzero $g$, and that
+$[\Q(a^m):\Q]=D$ for all $m\ne0$. Then the conclusions of
+Theorem~\ref{thm:delay} hold.
+\end{lemma}
+\begin{proof}
+Subtract a constant if necessary so that $w(f)\ne0$. The readings
+have respective weights
+\[w(f)(1,a^m,\ldots,a^{(D-1)m}),\]
+which are independent over
+$\Q$. Every nonzero polynomial in them has a unique term of highest
+weight. Thus no relation exists, and subtracting the constant did
+not change independence. Since $D=\dim Y$, the $D$ readings define a
+dominant rational map to $\C^D$, and $\C(Y)$ is a finite extension of
+the field they generate. Finally let $\pi:Y\dashrightarrow B$ be
+dominant with $\pi\circ U^m=V\circ\pi$ and $0<\dim B<D$. Then $V$ is
+dominant, and for a nonconstant $g\in\C(B)$ the readings
+$\pi^*g\circ U^{km}=\pi^*(g\circ V^k)$ all lie in $\pi^*\C(B)$, a
+field of transcendence degree $\dim B<D$. So they are not
+algebraically independent, contrary to the first part.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:delay}]
+For $F_p$ assign $x_i$ weight $\lambda^{i-1}$, where $\lambda$ is
+the expanding root of $\chi_p$. Take maximum weight on polynomials
+and differences on quotients. Independence gives unique leading
+monomials, so a weight-zero quotient has proportional leading terms.
+The last coordinate after one step has weight
+$p\lambda^{n-1}-1=\lambda^n$, so $w(x^\alpha\circ F_p)=\lambda
+w(x^\alpha)$ for every monomial. For a polynomial
+$g=\sum_\alpha c_\alpha x^\alpha$ the terms $c_\alpha(x^\alpha\circ F_p)$
+therefore have the pairwise distinct weights $\lambda w(x^\alpha)$,
+so $w(g\circ F_p)=\lambda w(g)$, and the same follows for quotients.
+Thus $a=\lambda$.
+
+For the sweep there is a difficulty. The $n$ weights $1,r,\ldots,r^d$
+satisfy one relation, so leading terms can cancel. We show that the
+level equation resolves all such cancellations on one branch at infinity.
+
+Give $x_1,\ldots,x_d$ the independent weights $1,r,\ldots,r^{d-1}$
+as above and complete their rational function field for the absolute
+value $\exp(w)$. A nonzero element of the completion has the same
+weight and leading term as any sufficiently close rational approximation.
+Write the level equation as $z^2-sz+b=0$ in $z=x_n$. Then
+\[
+ w(s)=r^d,\qquad w(b)\le\max(2r^{d-1},r^d)<2r^d .
+\]
+In the completion take
+$z=s(1+\sqrt{1-4b/s^2})/2$, expanding the square root at $1$ by
+its convergent binomial series. The level polynomial is monic in
+$x_n$ and irreducible by Lemma~\ref{lem:irr}, hence irreducible over
+$\C(x_1,\dots,x_d)$ by Gauss's lemma. So $\C(X_h)$ is that field with
+a root adjoined, and $x_n\mapsto z$ embeds it in the completion, with
+$w(z)=r^d$. The completion has the same value group and the same
+residue field $\C$ as the monomial valuation, so the restriction of
+its valuation to $\C(X_h)$ satisfies the hypothesis of
+Lemma~\ref{lem:weights} on elements of weight zero. The valuation so obtained
+is unique with the prescribed coordinate weights. Indeed its restriction
+to the first $d$ coordinates is forced. In the completion of any such
+extension the two series roots have distinct weights, and only the
+displayed one has weight $r^d$. Approximating it by partial sums
+therefore forces the weight of every nonzero rational expression.
+
+Each move replaces the oldest weight by the sum of the last $d$
+weights. The product strictly outweighs the old entry and every
+derivative monomial, which omits a positive weight. Thus the new
+weights continue the geometric progression. After a sweep,
+$r^{-n} w(\,\cdot\,\circ T)$ has the prescribed coordinate weights,
+so uniqueness gives $a=r^n$.
+
+In both cases the expanding root $\theta$ has degree $D$ and every
+other conjugate has modulus less than one by Lemma~\ref{lem:poly}.
+For $k>0$, any embedding of $\Q(\theta)$ fixing $\theta^k$ must fix
+$\theta$ by modulus. Thus $\Q(\theta^k)=\Q(\theta)$, also for negative
+$k$ by inversion. Lemma~\ref{lem:weights} applies.
+\end{proof}
+
+\begin{remark}
+The next reading is necessarily algebraic over the first $D$.
+Unique recovery of the state is a different question. On a pure
+level, changing the signs of two coordinates commutes with every
+move, so even the readings of $x_1$ cannot distinguish $x$ from
+$(x_1,-x_2,-x_3,x_4,\dots,x_n)$.
+\end{remark}
+
+\section{No periodic hypersurfaces}
+\begin{theorem}\label{thm:divisor}
+For every perturbation in Theorem~\ref{thm:vieta} and $h\ne0$,
+no irreducible closed subvariety $V$ of dimension $n-2$ in $X_h$ is
+periodic under $T$, that is, satisfies $T^q(V)=V$ for some $q\ge1$.
+Consequently any infinite forward orbit which is not generic has
+closure of dimension at most $n-3$.
+\end{theorem}
+
+\begin{proof}
+Suppose $V$ is such a periodic subvariety. Read its coordinates and
+successive replacements as functions $u_j$ on $V$, extending in both
+directions by the inverse moves. They are polynomial functions,
+since every move is a polynomial involution of $\C^n$. The window
+$(u_{kn+i},\dots,u_{kn+i+d})$ is the point
+$s_i\circ\dots\circ s_1T^k(x)$ with its coordinates cyclically
+shifted, so it satisfies the level equation with $P$ relabelled
+accordingly. Each window of length $n$ generates
+$\C(V)$, since the moves are invertible. Forgetting any one coordinate
+leaves transcendence degree $n-2$ by the monic quadratic equation.
+
+\emph{Find a free middle block.}
+Some consecutive $n-2$ functions are algebraically independent.
+Otherwise each block of length $n-1$ has rank $n-2$ and contains a
+unique minimal dependent set of indices. Indeed, algebraic dependence
+defines a matroid, and a set whose rank is one less than its size
+contains exactly one circuit: if it contained two, removing an element
+of the first not in the second would leave an independent set
+containing the second. Adjacent blocks share a dependent block of
+length $n-2$, so their unique supports coincide. Sliding forever would
+put a nonempty set of indices in the empty intersection of all blocks.
+
+\emph{Force escape from one end.}
+Frame that independent block by its two neighbours, writing the
+window as $(a,y_1,\ldots,y_{n-2},b)$. Its coordinates may be cyclically
+relabelled, with the same relabelling of $P$. The middle projection
+is dominant, so its image contains a nonempty Zariski open set.
+For arbitrarily large $R$, choose a point over the open box
+\[
+ R<|y_1|<2R,\qquad R^{1/(2n)}<|y_j|<2R^{1/(2n)}\quad(j>1).
+\]
+This is possible since a proper algebraic subset has empty Euclidean
+interior. The larger of $|a|,|b|$ tends to infinity. Otherwise on a
+bounded subsequence the square $y_1^2$ dominates every other term in
+the level equation, since $1+(n-3)/(2n)<2$.
+
+Go forward if $|a|\le|b|$ and backward otherwise. This replaces the
+smaller end. All $d$ retained entries tend to infinity in modulus.
+Let $M$ be their largest modulus and $l$ their smallest. The replaced
+entry has modulus at most $M$. The retained product $\Pi$ has
+$|\Pi|\ge Ml^{d-1}\ge Ml$, because $d\ge2$ and we may take $l\ge1$;
+so the old entry is at most $|\Pi|/l$. Each monomial of the relevant
+derivative of the relabelled $P$ has degree less than $d$ and
+therefore omits a retained factor, so the derivative is at most
+$S|\Pi|/l$, with the same $S$ as before. Hence for
+$l\ge\max(2(S+1),3)/|h|$ the new entry is $h\Pi(1-\varepsilon)$ with
+$|\varepsilon|\le(S+1)/(|h|l)\le\frac12$, and its modulus is at least
+$|h|Ml/2>M$. The same inequalities persist indefinitely. The entry
+replaced next was retained before, so it is at most the old maximum
+$M$, which is less than the new entry, the new maximum. And $l$ does
+not decrease, since the entry dropped is replaced by one larger than
+$M\ge l$. Each new log modulus is
+the sum of the preceding $d$ plus an error bounded by $C=|\log|h||+1$.
+
+The normalised logs have a strictly positive limit. Start with the
+first $d$ retained logs in the chosen direction, divide the $j$th log
+by $r^j$ starting at $j=0$, and use the convex averaging argument of
+Lemma~\ref{lem:growth}. The lower bound is
+$r^{1-d}\log l-C\sigma>0$ for large $l$, and convergence follows
+from Lemma~\ref{lem:forced}. The windows sampled every $n$ moves have
+nonzero coordinates, and $d$ of their coordinates escape along a
+direction proportional to $(1,r,\dots,r^{d-1})$, of rank $d$. By
+Theorem~\ref{thm:crit}(a) their closure has dimension at least $d$.
+Yet they lie in $\bigcup_{c<q}\psi(T^{\pm c}V)$, where $\psi$ is one
+fixed partial sweep, an automorphism of $X_h$, followed by a
+permutation of the coordinates. Each of these finitely many sets has
+dimension $d-1$. This is impossible.
+
+Finally let $W_m$ be the closure of $\{T^kx:k\ge m\}$. The decreasing
+chain $W_m$ stabilises at a closed set $W_\infty$ with
+$T(W_\infty)=W_\infty$, which then contains $x$; so the forward orbit
+closure $W=W_\infty$ is invariant. The automorphism $T$ permutes the
+irreducible components of $W$, so each of them is periodic. A proper
+closure thus has no component of dimension $n-2$. For a dense orbit the affine
+Skolem--Mahler--Lech theorem \cite{Bell} gives genericity:
+an infinite intersection would contain an arithmetic progression,
+whose finitely many translates would contradict irreducibility.
+\end{proof}
+
+\begin{remark}
+The dimension bound is sharp for infinite orbits in the perturbed
+family already for $n=4$. Take $P=3x_3x_4$ and $x_1=x_2=0$.
+The last two coordinates $(z,w)$ satisfy $z^2+3zw+w^2=0$.
+Their sweep is $(z,w)\mapsto(-z-3w,3z+8w)$.
+The two lines $w=t z$, $t^2+3t+1=0$, are preserved individually
+with multipliers $-1-3t=(7\mp3\sqrt5)/2$. Each punctured line
+therefore consists of infinite orbits with one-dimensional closure.
+For every $n\ge5$ take $P=-x_3\cdots x_n$. On the invariant
+slice $x_1=x_2=0$ the remaining variables execute exactly the pure
+sweep in $n-2$ variables on level one. A constant positive start
+$x_3=\dots=x_n=(n-2)^{1/(n-4)}$ therefore gives an orbit with
+closure of dimension $n-3$ by Theorem~\ref{thm:powers}(b).
+These examples do not answer the pure case.
+\end{remark}
+
+\section{Periodic points and questions}
+The orbit statements above cannot hold for all points when $n\ge4$.
+\begin{proposition}
+Let $P=0$, $h\ne0$ and $a\ne b$. On
+$Z_{ab}=X_h\cap\{x_a=x_b=0\}$ every move $s_i$ acts as
+$x_i\mapsto-x_i$. Hence $T^2$ is the identity on $Z_{ab}$, a quadric
+cone of dimension $n-3$.
+\end{proposition}
+\begin{proof}
+For every $i$ the product $\prod_{j\ne i}x_j$ contains $x_a$ or $x_b$,
+so it vanishes on $Z_{ab}$, and $\partial_iP=0$. Thus $s_i$ negates
+$x_i$ and fixes the other coordinates, which preserves
+$Z_{ab}=\{x_a=x_b=0,\ \sum_ix_i^2=0\}$, and $T=-\mathrm{id}$ on
+$Z_{ab}$.
+\end{proof}
+For $n=3$ this is the singular point at the origin. For $n\ge4$ the
+level therefore contains positive-dimensional families of periodic
+points. Nor does every infinite orbit seem to escape: for $n=3$,
+$P=0$ and complex starting points near the origin, numerically
+computed orbits remain near the origin (see the verification script).
+\begin{question}
+Let $P=0$, $h\ne0$ and $n\ge4$. Is every infinite $T$-orbit on $X_h$
+generic? Equivalently, by \cite{BGT}, does every $T$-periodic proper
+subvariety of positive dimension consist of periodic points?
+\end{question}
+For $n=3$ the answer is yes by \cite{C,BGT}, and by
+Theorem~\ref{thm:divisor}; for $n\ge4$ that theorem shows that the
+closure of a counterexample has dimension at most $n-3$. One approach is through
+the tropicalisation of a periodic subvariety $V$: it is a rational
+polyhedral complex of dimension $\dim V$, and if it meets the open cone
+on which the sweep tropicalises to the linear recurrence, then it
+contains the direction $(1,r,\dots,r^{d-1})$, which forces
+$\dim V=d$. What remains is the piecewise linear dynamics on the rest
+of the tropical variety of $X_h$.
+\begin{question}
+For which subgroups of the group generated by $s_1,\dots,s_n$ is the
+fixed field of $\C(X_h)$ equal to $\C$? A subgroup conjugate into
+$\langle s_j:j\ne i\rangle$ fixes a coordinate function.
+\end{question}
+\begin{question}
+Theorem \ref{thm:crit}(b) applies to any rational recurrence for which
+escape along a direction $(1,\lambda,\dots,\lambda^{N-1})$ can be
+established on a set of positive measure, and then bounds the number
+of independent rational first integrals by
+$N-\min(N,\deg_\Q\lambda)$. For
+which recurrences with the Laurent property, and for which cluster
+maps, is this bound attained?
+\end{question}
+
+\subsection*{Verification}
+The independent script \texttt{verify\_rigidity.py} checks power
+bases and delay Jacobians modulo $1000003$ and the invariant lines
+symbolically. These are finite examples, separate from the proofs.
+The script \texttt{verify.py} checks, in exact or 60-digit arithmetic:
+the factorisation and irreducibility statements of Lemma
+\ref{lem:poly} for $3\le n\le10$ and $p\in\{2,3,4,5,7\}$; the
+ordering, the bounds on $\phi_j$, and the limit formula of Lemma
+\ref{lem:forced} along several orbits, including those of
+Table~\ref{tab}; the conclusion of Lemma \ref{lem:sorted} for random
+unordered starts; statements (a)--(c) of Lemma \ref{lem:growth} at the
+smallest $B$ allowed by (i) and (ii), for random complex $P$ and $h$
+with coefficients up to $10^{40}$, and the example in the remark after
+it; the proposition on $Z_{ab}$; and the bounded complex orbits
+mentioned in the last section.
+
+\begin{thebibliography}{99}
+\bibitem{ACH} J. Alman, C. Cuenca and J. Huang, \emph{Laurent phenomenon
+sequences}, J. Algebraic Combin. 43 (2016), 589--633.
+\bibitem{AC} E. Amerik and F. Campana, \emph{Fibrations m\'eromorphes
+sur certaines vari\'et\'es \`a fibr\'e canonique trivial}, Pure Appl.
+Math. Q. 4 (2008), 509--545.
+\bibitem{Ba} A. Baragar, \emph{The exponent for the Markoff--Hurwitz
+equations}, Pacific J. Math. 182 (1998), 1--21.
+\bibitem{Bell} J. P. Bell, \emph{A generalised Skolem--Mahler--Lech theorem
+for affine varieties}, J. London Math. Soc. 73 (2006), 367--379,
+with correction 78 (2008), 267--272.
+\bibitem{BGT} J. P. Bell, D. Ghioca and T. J. Tucker, \emph{The
+dynamical Mordell--Lang problem for \'etale maps}, Amer. J. Math. 132
+(2010), 1655--1675; numbering as in arXiv:0808.3266v1.
+\bibitem{BGR} J. P. Bell, D. Ghioca and Z. Reichstein, \emph{On a
+dynamical version of a theorem of Rosenlicht}, Ann. Sc. Norm. Super.
+Pisa Cl. Sci. (5) 17 (2017), 187--204.
+\bibitem{BMT} J. Bell, R. Moosa and A. Topaz, \emph{Invariant
+hypersurfaces}, arXiv:1812.08346 (numbering as in version 2).
+\bibitem{C} S. Cantat, \emph{Bers and H\'enon, Painlev\'e and
+Schr\"odinger}, Duke Math. J. 149 (2009), 411--460; numbering as in
+arXiv:0711.1727v2.
+\bibitem{C2} S. Cantat, \emph{Invariant hypersurfaces in holomorphic
+dynamics}, Math. Res. Lett. 17 (2010) 833--841.
+\bibitem{CJW} Z. Chen, Z. Jia and W. Wu, \emph{The logarithmic asymptotic
+phenomenon for generalized Markov--Hurwitz equations}, arXiv:2605.05075.
+\bibitem{CL} S. Cantat and F. Loray, \emph{Dynamics on character
+varieties and Malgrange irreducibility of Painlev\'e VI equation},
+Ann. Inst. Fourier 59 (2009), 2927--2978.
+\bibitem{FH} A. P. Fordy and A. N. W. Hone, \emph{Discrete integrable
+systems and Poisson algebras from cluster maps}, Comm. Math. Phys. 325
+(2014), 527--584.
+\bibitem{FZ} S. Fomin and A. Zelevinsky, \emph{The Laurent phenomenon},
+Adv. Appl. Math. 28 (2002), 119--144.
+\bibitem{GMR} A. Gamburd, M. Magee and R. Ronan, \emph{An asymptotic
+formula for integer points on Markoff--Hurwitz varieties}, Ann. of
+Math. 190 (2019), 751--809.
+\bibitem{G} F. Gu\'eritaud, \emph{Formal Markoff maps are positive},
+Geom. Dedicata 134 (2008), 203--216; section numbering as in
+arXiv:math/0605735v1.
+\bibitem{Ha} R. G. Halburd, \emph{Diophantine integrability}, J. Phys. A
+38 (2005), L263--L269.
+\bibitem{H} A. N. W. Hone, \emph{Diophantine non-integrability of a
+third-order recurrence with the Laurent property}, J. Phys. A 39
+(2006), L171--L177.
+\bibitem{H2} A. N. W. Hone, \emph{Singularity confinement for maps with
+the Laurent property}, Phys. Lett. A 361 (2007), 341--345.
+\bibitem{H3} A. N. W. Hone, \emph{Laurent polynomials and superintegrable
+maps}, SIGMA 3 (2007), 022.
+\bibitem{HLK} A. N. W. Hone, P. Lampe and T. E. Kouloukas,
+\emph{Cluster algebras and discrete integrability}, in: N. Euler and M. C. Nucci (eds.), Nonlinear Systems and Their
+Remarkable Mathematical Structures, vol.~2, Chapman and Hall/CRC,
+2019, pp.~294--325; arXiv:1903.08335.
+\bibitem{HTZ} H. Hu, S. P. Tan and Y. Zhang, \emph{Polynomial
+automorphisms of $\C^n$ preserving the Markoff--Hurwitz polynomial},
+Geom. Dedicata 192 (2018), 207--243.
+\bibitem{JSXZ} J. Jia, T. Shibata, J. Xie and D.-Q. Zhang,
+\emph{Endomorphisms of quasi-projective varieties: towards Zariski
+dense orbit and Kawaguchi--Silverman conjectures}, Math. Res. Lett.
+31 (2024), no.~3; arXiv:2104.05339.
+\bibitem{Mi} E. P. Miles, \emph{Generalized Fibonacci numbers and
+associated matrices}, Amer. Math. Monthly 67 (1960), 745--752.
+\bibitem{M} M. D. Miller, \emph{On generalized Fibonacci numbers},
+Amer. Math. Monthly 78 (1971), 1108--1109.
+\bibitem{Og} K. Oguiso, \emph{Pisot units, Salem numbers and higher
+dimensional projective manifolds with primitive automorphisms of
+positive entropy}, arXiv:1608.03122 (numbering as in version 5).
+\bibitem{P} O. Perron, \emph{Neue Kriterien f\"ur die Irreduzibilit\"at
+algebraischer Gleichungen}, J. reine angew. Math. 132 (1907), 288--307.
+\bibitem{T} Q. Tang, \emph{Vieta invariants and Markoff--Hurwitz
+orbits}, \href{https://hexagonmath.org/pdf/2611.00493v2}{Hexagon
+2611.00493v2}.
+\bibitem{W} D. A. Wolfram, \emph{Solving generalized Fibonacci
+recurrences}, Fibonacci Quart. 36 (1998), 129--145.
+\bibitem{X} J. Xie, \emph{The existence of Zariski dense orbits for
+endomorphisms of projective surfaces} (with an appendix with
+T.~Tucker), J. Amer. Math. Soc. 38 (2025), 1--62.
+\bibitem{Zh} D.-Q. Zhang, \emph{Dynamics of automorphisms on projective
+complex manifolds}, J. Differential Geom. 82 (2009) 691--722.
+\end{thebibliography}
+\end{document}
